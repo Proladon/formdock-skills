@@ -9,7 +9,7 @@ The `guide` tool is the reference for coordinates, sections, faces and colours. 
 
 ## 0. Connect
 
-Look for the Formdock tools (`guide`, `add_parts`, `screenshot`…). When they are missing, tell the user: open Formdock, press **AI** at the top right, switch the connection on, run the command shown there, restart the agent. When a tool answers that no page is connected, the tab was closed: ask the user to open it again.
+Look for the Formdock tools (`guide`, `add_parts`, `screenshot`…). When they are missing, tell the user: open Formdock and sign in, press **AI** at the top right, switch the connection on, run the command shown there, restart the agent, and sign in to the `formdock` server when the agent asks (in Claude Code: `/mcp`). When a tool answers that no page is connected, the tab was closed or uses another account: ask the user to open it, signed in with the account they gave access with.
 
 Done when `guide` and `get_project` have both answered.
 

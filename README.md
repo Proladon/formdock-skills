@@ -6,7 +6,7 @@
 npx skills add Proladon/formdock-skills
 ```
 
-安裝後，在 Formdock 按右上角的「AI」→「開啟連線」，照畫面上的指令接上 AI。
+安裝後，在 Formdock 登入，按右上角的「AI」→「開啟連線」，照畫面上的指令接上 AI。
 
 ## 授權
 
