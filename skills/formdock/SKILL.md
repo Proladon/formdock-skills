@@ -46,7 +46,7 @@ Done when the one idea reads in the `top` or `side` picture, nothing floats, and
 
 Add what breaks up the big surfaces: intakes and bays (`cut` bodies), spine, pylons, nozzles as separate rings, cockpit glass, fairings where wings meet the hull.
 
-- A cutter needs to stick out of the surface it opens. Put something inside a bay: a `greeble` floor or a small body.
+- A cutter needs to stick out of the surface it opens. Put something inside a bay: a `panels` floor or a small body.
 - Aim a cutter with `cuts` when other bodies of the part have to stay whole.
 
 Take pictures from above and from `bottom`. Done when every cut shows as an opening and each side of the ship has something to look at.
