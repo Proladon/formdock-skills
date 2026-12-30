@@ -1,0 +1,14 @@
+{
+  "name": "formdock",
+  "description": "Model and animate spaceships in Formdock: the MCP connection plus the modelling skill.",
+  "owner": {
+    "name": "Proladon"
+  },
+  "plugins": [
+    {
+      "name": "formdock",
+      "source": "./",
+      "description": "Model and animate spaceships in Formdock: the MCP connection plus the modelling skill."
+    }
+  ]
+}

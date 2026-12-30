@@ -1,0 +1,20 @@
+{
+  "name": "formdock",
+  "interface": {
+    "displayName": "Formdock"
+  },
+  "plugins": [
+    {
+      "name": "formdock",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}

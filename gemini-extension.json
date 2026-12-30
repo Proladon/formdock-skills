@@ -1,0 +1,11 @@
+{
+  "name": "formdock",
+  "version": "1.0.0",
+  "description": "Model and animate spaceships in Formdock: the MCP connection plus the modelling skill.",
+  "mcpServers": {
+    "formdock": {
+      "type": "http",
+      "url": "https://formdock.proladon.workers.dev/mcp"
+    }
+  }
+}

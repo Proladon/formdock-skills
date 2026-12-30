@@ -9,7 +9,7 @@ The `guide` tool is the reference for coordinates, sections, faces and colours. 
 
 ## 0. Connect
 
-Look for the Formdock tools (`guide`, `add_parts`, `screenshot`…). When they are missing, tell the user: open Formdock and sign in, press **AI** at the top right, switch the connection on, run the command shown there, restart the agent, and sign in to the `formdock` server when the agent asks (in Claude Code: `/mcp`). When a tool answers that no page is connected, the tab was closed or uses another account: ask the user to open it, signed in with the account they gave access with.
+Look for the Formdock tools (`guide`, `add_parts`, `screenshot`…). When they are missing, the `formdock` server is not signed in or not installed. Tell the user to sign in to it first: `/mcp` in Claude Code, `codex mcp login formdock` for Codex, `/mcp auth formdock` in Gemini CLI. When there is no such server: open Formdock and sign in, press **AI** at the top right, follow the steps shown there, and restart the agent. The page needs its connection switched on in the same **AI** window. When a tool answers that no page is connected, the tab was closed or uses another account: ask the user to open it, signed in with the account they gave access with.
 
 Done when `guide` and `get_project` have both answered.
 

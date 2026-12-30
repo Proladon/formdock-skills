@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "formdock",
+  "description": "Model and animate spaceships in Formdock: the MCP connection plus the modelling skill.",
+  "author": {
+    "name": "Proladon"
+  },
+  "homepage": "https://formdock.proladon.workers.dev",
+  "repository": "https://github.com/Proladon/formdock-skills",
+  "license": "AGPL-3.0"
+}
