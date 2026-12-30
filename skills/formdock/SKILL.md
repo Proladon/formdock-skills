@@ -55,8 +55,9 @@ Take pictures from above and from `bottom`. Done when every cut shows as an open
 
 1. **Colour**: main colour on about 70 %, second on about 25 %, accent on about 5 %, placed where it explains something: leading edges, intake lips, nose band.
 2. **Treatments** on 5-10 chosen faces, clustered around engines, spine and belly. Leave large calm areas between them.
-3. **Fittings and decals**: 5-12, each with a reason to be there. Read the `warnings` in the answer; a fitting that missed is not on the ship.
-4. **`set_style` with `auto_detail`** last, once: level 0.3 for sleek, 0.5 for military, 0.7 for industrial.
+3. **Seam lines** (`lines` of a body): 2-6 long ones that explain how the hull is put together: around the nose, along the spine, around a hatch or an engine. They cross faces at one width. Let ends meet other lines instead of stopping in the open.
+4. **Fittings and decals**: 5-12, each with a reason to be there. Read the `warnings` in the answer; a fitting that missed is not on the ship.
+5. **`set_style` with `auto_detail`** last, once: level 0.3 for sleek, 0.5 for military, 0.7 for industrial.
 
 Done when `real` screenshots from `persp`, `back` and `bottom` all hold up.
 
