@@ -1,17 +1,17 @@
 ---
 name: formdock
-description: Model and animate spaceships in Formdock through its MCP tools. Use when the user wants a ship, aircraft or mechanical part built, reworked, detailed or made to move in Formdock, or when connecting an agent to it.
+description: Model spaceships in Formdock through its MCP tools. Use when the user wants a ship, aircraft or mechanical part built, reworked, detailed or given an interior in Formdock, or when connecting an agent to it.
 ---
 
 # Formdock
 
-The `guide` tool is the reference for coordinates, sections, faces and colours. This skill is the process: a ship is judged by its **silhouette** first, then its **secondary forms**, then its **surface**. Finish each stage before the next, because reworking a body discards the detail on it.
+The `guide` tool is the reference for coordinates, shapes, selecting faces and real sizes. This skill is the process: a ship is judged by its **silhouette** first, then its **secondary forms**, its **interior**, then its **surface**. Finish each stage before the next, because changing a body can take away what was on its faces.
 
 ## 0. Connect
 
-Look for the Formdock tools (`guide`, `add_parts`, `screenshot`…). When they are missing, the `formdock` server is not signed in or not installed. Tell the user to sign in to it first: `/mcp` in Claude Code, `codex mcp login formdock` for Codex, `/mcp auth formdock` in Gemini CLI. When there is no such server: open Formdock and sign in, press **AI** at the top right, follow the steps shown there, and restart the agent. The page needs its connection switched on in the same **AI** window. When a tool answers that no page is connected, the tab was closed or uses another account: ask the user to open it, signed in with the account they gave access with.
+Look for the Formdock tools (`guide`, `add_bodies`, `screenshot`…). When they are missing, the `formdock` server is not signed in or not installed. Tell the user to sign in to it first: `/mcp` in Claude Code, `codex mcp login formdock` for Codex, `/mcp auth formdock` in Gemini CLI. When there is no such server: open Formdock and sign in, press **AI** at the top right, follow the steps shown there, and restart the agent. The page needs its connection switched on in the same **AI** window. When a tool answers that no page is connected, the tab was closed or uses another account: ask the user to open it, signed in with the account they gave access with.
 
-Done when `guide` and `get_project` have both answered.
+Done when `guide` and `get_scene` have both answered.
 
 ## 1. Brief
 
@@ -19,67 +19,72 @@ Settle these from the request, choosing yourself what the user left open:
 
 - **Role and size**: length, width and height in metres.
 - **One idea** that makes this ship recognisable from its outline alone: forward-swept wings, a split nose, a slab hull with a cut-out belly.
-- **New or existing**: `new_project` replaces the open ship. When the open one is more than a template, ask first.
-- **Part list**: one line per part with its position. What moves or repeats is its own part.
+- **New or existing**: `new_scene` clears what is open. When there is more than a single cube, ask first.
+- **Rooms**: the ships are for a game where people walk around in them. List the rooms with their size, the doors between them, and for every door, hatch and window in the hull the room behind it. Cargo is counted in crates of 2 m. The hull has to be large enough for this list, so settle it before the outline.
+- **Body list**: one line per body with its position and a name. What repeats or should open later is a body of its own.
 
-| Role        | Length  | Width : length | Hull                                      | Typical parts                               |
+| Role        | Length  | Width : length | Hull                                      | Typical bodies                              |
 | ----------- | ------- | -------------- | ----------------------------------------- | ------------------------------------------- |
 | Interceptor | 10-14 m | 0.6-0.8        | slim, long nose, widest behind the middle | swept wings, 1-2 engines, twin fins         |
-| Heavy       | 16-24 m | 0.9-1.3        | wide and flat, top_w near w               | thick wings, 4 engines in pods, turrets     |
+| Heavy       | 16-24 m | 0.9-1.3        | wide and flat                             | thick wings, 4 engines in pods, turrets     |
 | Gunship     | 12-16 m | 0.7-0.9        | deep belly, blunt nose                    | stub wings, side engines, chin gun          |
 | Freighter   | 20-40 m | 0.4-0.6        | boxy with chamfers, constant middle       | cargo blocks, side engine blocks, bridge    |
-| Racer       | 6-10 m  | 0.5-0.7        | needle, smooth: 1                         | one oversized engine, tiny fins, big intake |
+| Racer       | 6-10 m  | 0.5-0.7        | needle, smooth                            | one oversized engine, tiny fins, big intake |
 
 ## 2. Silhouette
 
-Build every main body in one `add_parts` call, in plain colour: hull, wings, engines, canopy. Leave treatments and fittings for later.
+Build every main body in one `add_bodies` call: hull, wings, engines, canopy.
 
-- Give the hull 5-7 sections, and let width and height peak at different z. That is what separates a hull from a box or a cigar.
+- Give the hull 4-7 sections, and let width and height peak at different places. That is what separates a hull from a box or a cigar.
 - Vary the scale: one dominant mass, two or three medium ones, a few small.
 - Let bodies sink into each other by 10-20 % of their size.
 
-Take four clay screenshots: `persp`, `top`, `side`, `back`. Compare each with the brief and correct with `edit_part`.
+Take four screenshots: `persp`, `top`, `right`, `back`. Compare each with the brief. Correct small things with `edit_mesh` and `place_objects`; when a body has the wrong shape, `remove` it and build it again.
 
-Done when the one idea reads in the `top` or `side` picture, nothing floats, and the rear looks as designed as the front.
+Done when the one idea reads in the `top` or `right` picture, nothing floats, and the rear looks as designed as the front.
 
 ## 3. Secondary forms
 
-Add what breaks up the big surfaces: intakes and bays (`cut` bodies), spine, pylons, nozzles as separate rings, cockpit glass, fairings where wings meet the hull.
+Relief does the work here, not colour. Add what breaks up the big surfaces: intakes and bays (bodies with `how: "cut"`, or `combine`), spine, pylons, nozzles as separate rings, fairings where wings meet the hull.
 
-- A cutter needs to stick out of the surface it opens. Put something inside a bay: a `panels` floor or a small body.
-- Aim a cutter with `cuts` when other bodies of the part have to stay whole.
+- A cutter needs to stick out of the surface it opens. Put something inside a bay: a small body or a detail.
+- Armour plates: inset a face, then extrude it a few centimetres.
+- Round or bevel the long edges now, big radius first.
 
 Take pictures from above and from `bottom`. Done when every cut shows as an opening and each side of the ship has something to look at.
 
-## 4. Surface
+## 4. Interior
 
-1. **Colour**: main colour on about 70 %, second on about 25 %, accent on about 5 %, placed where it explains something: leading edges, intake lips, nose band.
-2. **Treatments** on 5-10 chosen faces, clustered around engines, spine and belly. Leave large calm areas between them.
-3. **Seam lines** (`lines` of a body): 2-6 long ones that explain how the hull is put together: around the nose, along the spine, around a hatch or an engine. They cross faces at one width. Let ends meet other lines instead of stopping in the open.
-4. **Fittings and decals**: 5-12, each with a reason to be there. Read the `warnings` in the answer; a fitting that missed is not on the ship.
-5. **`set_style` with `auto_detail`** last, once: level 0.3 for sleek, 0.5 for military, 0.7 for industrial.
+The `guide` has the real sizes under Interior. Do this before the surface.
 
-Done when `real` screenshots from `persp`, `back` and `bottom` all hold up.
+1. Hollow the hull: one cutter per room, one per doorway, all with their bottom at floor level.
+2. Furniture, consoles and lights are bodies of their own. Each room shows what it is for: seats and console, bunks, a reactor, lashing rails.
+3. Doors, hatches and ramps are separate bodies, modelled closed. They cannot move yet.
+4. Look: `screenshot` with `cut` from `top` and from `right`, then `inside` at eye height in every room.
+5. Walk: `check_walk` from the ground or the docking port to every room, leaving the doors out with `without`, then with them in place.
 
-## 5. Movement
+Done when every room is reached without the doors and none with them, every opening in the hull has its room, and a crate fits through the cargo door.
 
-Only when the brief has something that moves. Work through one moving part at a time:
+## 5. Surface
 
-1. It is a part of its own, modelled at rest: doors closed, gear extended. What rides on it is attached with `attach_to`.
-2. `set_joint`, then read `positions` in the answer: the box at the far end shows whether it went the right way. If not, turn `axis` around.
-3. Link what always moves together with `follow`, so one track drives all of it.
-4. `set_action` with a name that says what happens ("Open bay", "Gear up"). Stagger the tracks: doors first, then what comes out of them. Real mechanisms take 1.5-4 s.
-5. Take a screenshot at the end and at one third of the action, close up with `parts`.
+1. **Grooves** (`add_grooves`): 2-6 long seams that explain how the hull is put together: around the nose, along the spine, around a hatch or an engine. Let ends meet other seams instead of stopping in the open.
+2. **Details and parts** (`add_details`): 5-15, clustered around engines, spine and belly, each with a reason to be there. Leave large calm areas between them.
+3. **Decals**: a number, a mark and a few warnings. Keep them few.
 
-Done when nothing passes through the hull on the way and every part arrives where it should.
+4. **Colour** (`paint`): pick a scheme, then the second colour for wings or belly, glass for the canopy, metal for engines, glow for lights. The accent only in a few small places.
+
+Read the `warnings` in every answer: a detail that could not be cut stays a picture.
+
+Done when screenshots from `persp`, `back` and `bottom` all hold up.
 
 ## 6. Hand over
 
-Tell the user what was built and that saving to the cloud and exporting (GLB, FBX, OBJ, STL) are buttons in the page. Actions can be played there under 活動 and are part of the GLB file. Hydraulic struts are added in the page, also under 活動.
+Tell the user what was built, and what Formdock cannot do yet when they asked for it: moving parts and animation, saving to the cloud and exporting. The scene is kept in their browser.
 
 ## When something goes wrong
 
-- **Looks different than expected**: `get_part` with `faces: true` shows the actual numbers. Correct from those.
-- **A change made it worse**: `undo` takes one tool call back. The user may have edited in between; `get_project` tells.
-- **Too heavy** (`triangles` above 400,000): lower `auto_detail` and `count` first.
-- **Ids are gone after `undo` or a reload**: read `get_project` again.
+- **Looks different than expected**: `get_object` shows the actual faces and edges with their place. Correct from those.
+- **Something refuses**: the message says which item and why, and nothing was changed. Take a smaller radius or depth, or select more exactly with `near` and `in`.
+- **A change made it worse**: `undo` takes one tool call back. The user may have edited in between; `get_scene` tells.
+- **Strange holes or flicker**: `screenshot` with style `facing` shows faces that are inside out, and `get_scene` lists overlaps.
+- **Ids are gone after `undo` or a reload**: read `get_scene` again.
